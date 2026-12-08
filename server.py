@@ -2,6 +2,7 @@
 
 import json
 import re
+import sqlite3
 import sys
 from argparse import ArgumentParser
 from datetime import UTC, date, datetime, timedelta
@@ -142,6 +143,19 @@ def build_handler(store, source, changed, demo, hosts, poll_seconds, mac_notific
     return Handler
 
 
+def poll_availability(store, source, changed, stopped, poll_seconds, on_alert):
+    while not stopped.is_set():
+        try:
+            refresh(store, source, on_alert=on_alert)
+        except sqlite3.OperationalError as error:
+            code = getattr(error, "sqlite_errorcode", 0) & 0xFF
+            if code not in {sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED}:
+                raise
+            print("The watch database is busy. Retrying at the next check.", file=sys.stderr, flush=True)
+        changed.wait(poll_seconds)
+        changed.clear()
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -193,12 +207,6 @@ def main():
     poll_seconds = 5 if args.demo else 120
     on_alert = notify_macos if args.mac_notifications else None
 
-    def poll():
-        while not stopped.is_set():
-            refresh(store, source, on_alert=on_alert)
-            changed.wait(poll_seconds)
-            changed.clear()
-
     hosts = {f"localhost:{args.port}", f"127.0.0.1:{args.port}"}
     handler = build_handler(
         store, source, changed, args.demo, hosts, poll_seconds, args.mac_notifications
@@ -209,7 +217,12 @@ def main():
             f"http://127.0.0.1:{args.port}/",
             flush=True,
         )
-        Thread(target=poll, name="availability", daemon=True).start()
+        Thread(
+            target=poll_availability,
+            args=(store, source, changed, stopped, poll_seconds, on_alert),
+            name="availability",
+            daemon=True,
+        ).start()
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
