@@ -1,0 +1,69 @@
+@font-face {
+  font-family: Poppins;
+  src: url("fonts/poppins-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url("fonts/poppins-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url("fonts/poppins-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #171717;
+  --muted: #505662;
+  --line: #dce0e9;
+  --blue: #243e8b;
+  --gold: #ffb81c;
+  --pale-gold: #f8e3b4;
+  font: 1rem/1.55 Poppins, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--blue); text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.club-nav { border-bottom: 1px solid var(--line); }
+.club-nav > div {
+  min-height: 3.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: .65rem;
+}
+.club-nav a { font-size: .875rem; font-weight: 600; text-decoration: none; }
+.club-nav a:first-child { color: var(--ink); font-weight: 700; }
+.club-nav a:hover { text-decoration: underline; }
+
+.club-title {
+  margin: 0;
+  font-size: clamp(2.35rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.club-title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: .28rem;
+  margin-top: .7rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
