@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hillman room alerts</title>
+  <link rel="stylesheet" href="/club.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <nav class="club-nav" aria-label="Pitt CSC">
+    <div class="outer">
+      <a href="https://pittcsc.org/">Pitt Computer Science Club</a>
+      <a href="https://pitt.libcal.com/spaces?lid=917&amp;gid=1558">Pitt reservations ↗</a>
+    </div>
+  </nav>
+  <header>
+    <div class="outer header-content">
+      <div>
+        <p class="location">Hillman Library</p>
+        <h1 class="club-title">Study room alerts</h1>
+        <p>Watch for a group study room that fits your plans.</p>
+      </div>
+    </div>
+  </header>
+  <main class="outer">
+    <section class="sample" id="sample" aria-label="Sample mode" hidden>
+      <div>
+        <strong>Sample mode</strong>
+        <p>Example rooms let you try alerts without accessing Pitt’s booking system.</p>
+      </div>
+      <button class="secondary" type="button" id="example">Release example rooms</button>
+    </section>
+    <div class="layout">
+      <section class="panel form-panel">
+        <h2>Create a watch</h2>
+        <p class="muted">Enter a time window in Pittsburgh local time.</p>
+        <form id="watch">
+          <label for="day">Date</label>
+          <input id="day" name="day" type="date" required>
+          <div class="form-row">
+            <div>
+              <label for="start">Earliest start</label>
+              <input id="start" name="start" type="time" value="12:00" required>
+            </div>
+            <div>
+              <label for="end">Latest end</label>
+              <input id="end" name="end" type="time" value="16:00" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="group">Group size</label>
+              <input id="group" name="group" type="number" value="4" min="1" max="100" required>
+            </div>
+            <div>
+              <label for="duration">Minimum length</label>
+              <select id="duration" name="duration">
+                <option value="30">30 minutes</option>
+                <option value="60" selected>1 hour</option>
+                <option value="90">1 hour 30 minutes</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+          </div>
+          <button id="add" type="submit" disabled>Watch this window</button>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Your watches</h2>
+        <p class="muted" id="poll-info">Connecting to the local service…</p>
+        <ul class="entries" id="watches"><li class="empty">No watches yet.</li></ul>
+      </section>
+    </div>
+    <section class="panel alerts-panel">
+      <div class="section-header">
+        <div>
+          <h2>Opening alerts</h2>
+          <p class="muted" id="notification-help">Alerts are saved here.</p>
+        </div>
+        <button class="secondary" id="enable" type="button" hidden>Enable browser notifications</button>
+      </div>
+      <p id="notification-status" class="form-message" role="status"></p>
+      <ul class="entries" id="alerts"><li class="empty">New matching openings will appear here.</li></ul>
+    </section>
+    <p id="service-error" class="form-message" role="status"></p>
+  </main>
+</body>
+</html>
